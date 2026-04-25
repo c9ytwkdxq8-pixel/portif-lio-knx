@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kawnex Systems | Portfólio Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #04110f;
+      --bg2: #061b24;
+      --panel: rgba(255,255,255,.055);
+      --panel2: rgba(255,255,255,.085);
+      --text: #eefbf8;
+      --muted: #9cb9b5;
+      --green: #0f5f4e;
+      --green2: #0b8f72;
+      --blue: #0c7fd6;
+      --blue2: #063d7a;
+      --line: rgba(82, 190, 172, .22);
+      --shadow: 0 22px 70px rgba(0, 0, 0, .42);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(12, 127, 214, .24), transparent 30%),
+        radial-gradient(circle at 85% 18%, rgba(15, 95, 78, .36), transparent 34%),
+        linear-gradient(135deg, #030807 0%, var(--bg) 42%, #03101d 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1160px, calc(100% - 32px)); margin: auto; }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(3, 12, 14, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green2), var(--blue));
+      box-shadow: 0 0 28px rgba(12, 127, 214, .28);
+      font-weight: 900;
+    }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a {
+      padding: 10px 13px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: .2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.07); color: var(--text); }
+
+    .hero {
+      padding: 78px 0 44px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 143, 114, .13);
+      border: 1px solid rgba(82, 190, 172, .26);
+      color: #c9fff2;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #24d4aa; box-shadow: 0 0 0 7px rgba(36, 212, 170, .12); }
+    h1 { font-size: clamp(40px, 7vw, 76px); line-height: .94; letter-spacing: -.07em; margin-bottom: 20px; }
+    .gradient { background: linear-gradient(90deg, #ffffff, #7ee8d4 42%, #5ab7ff); -webkit-background-clip: text; color: transparent; }
+    .subtitle { color: var(--muted); font-size: clamp(16px, 2vw, 19px); line-height: 1.68; max-width: 700px; margin-bottom: 24px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 17px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      font-weight: 850;
+      transition: .22s;
+      background: rgba(255,255,255,.035);
+    }
+    .btn-primary { border-color: transparent; background: linear-gradient(135deg, var(--green2), var(--blue2)); box-shadow: 0 16px 36px rgba(11, 143, 114, .22); }
+    .btn:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); }
+
+    .showcase {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-box {
+      border-radius: 20px;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(226, 243, 255, .86));
+      padding: 24px;
+      margin-bottom: 14px;
+    }
+    .logo-box img { max-width: 88%; border-radius: 14px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.16); border-radius: 16px; padding: 14px; }
+    .stat strong { display: block; font-size: 22px; letter-spacing: -.03em; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    section { padding: 40px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.055em; }
+    .section-head p { color: var(--muted); max-width: 540px; line-height: 1.6; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 16px 42px rgba(0,0,0,.22);
+      transition: .22s;
+      overflow: hidden;
+    }
+    .card:hover { transform: translateY(-4px); background: var(--panel2); border-color: rgba(82, 190, 172, .42); }
+    .card h3 { font-size: 21px; letter-spacing: -.035em; margin-bottom: 9px; }
+    .card p, .card li { color: var(--muted); line-height: 1.62; }
+    .card ul { padding-left: 18px; margin-top: 12px; }
+
+    .project-card { padding: 0; }
+    .project-img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .project-content { padding: 22px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(12, 127, 214, .11);
+      border: 1px solid rgba(82, 190, 172, .24);
+      color: #d8fff6;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .timeline { display: grid; gap: 12px; }
+    .timeline-item { display: grid; grid-template-columns: 42px 1fr; gap: 13px; align-items: start; }
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 143, 114, .14);
+      border: 1px solid rgba(82, 190, 172, .25);
+      font-weight: 900;
+      color: #c9fff2;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(15, 95, 78, .24), rgba(6, 61, 122, .20));
+    }
+
+    footer { padding: 24px 0 42px; color: var(--muted); text-align: center; font-size: 14px; }
+
+    @media (max-width: 860px) {
+      .nav { align-items: flex-start; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 54px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 9px; }
+      .stats { grid-template-columns: 1fr; }
+      .project-img { height: 210px; }
+      .contact-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav shell">
+    <a class="brand" href="#top" aria-label="Início">
+      <div class="brand-mark">K</div>
+      <span>Kawnex Systems</span>
+    </a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#kawnex">Kawnex</a>
+      <a href="#projetos">Sistemas</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <div class="tag"><span class="pulse"></span> Portfólio oficial</div>
+        <h1>Kawan Melo<br><span class="gradient">Kawnex Systems</span></h1>
+        <p class="subtitle">
+          Desenvolvedor de sistemas e estudante de Administração, com foco em soluções digitais para gestão empresarial, organização de processos e melhoria operacional.
+        </p>
+        <div class="actions">
+          <a href="#projetos" class="btn btn-primary">Ver sistemas</a>
+          <a href="#contato" class="btn">Contato profissional</a>
+        </div>
+      </div>
+
+      <aside class="showcase">
+        <div class="logo-box">
+          <img src="Knx(4).jpg" alt="Logo Kawnex Systems">
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>3+</strong><span>Sistemas em portfólio</span></div>
+          <div class="stat"><strong>ADM</strong><span>Formação técnica</span></div>
+          <div class="stat"><strong>TI</strong><span>Desenvolvimento</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="sobre">
+      <div class="section-head">
+        <h2>Sobre mim</h2>
+        <p>Uma apresentação objetiva, profissional e alinhada com tecnologia, administração e crescimento contínuo.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Perfil profissional</h3>
+          <p>
+            Sou Kawan Melo, desenvolvedor de sistemas e fundador da Kawnex Systems. Atuo na criação de soluções empresariais com foco em organização, produtividade e aplicação prática no dia a dia de empresas.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Objetivo</h3>
+          <p>
+            Evoluir profissionalmente nas áreas de tecnologia e administração, contribuindo com sistemas, processos bem estruturados e soluções digitais eficientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kawnex">
+      <div class="section-head">
+        <h2>Kawnex Systems</h2>
+        <p>Marca voltada ao desenvolvimento de sistemas de gestão profissional para diferentes segmentos.</p>
+      </div>
+      <div class="card">
+        <h3>Gestão empresarial com tecnologia</h3>
+        <p>
+          A Kawnex Systems desenvolve sistemas para empresas que buscam mais controle, organização e eficiência. As soluções são pensadas para substituir processos manuais, reduzir desorganização e entregar uma experiência moderna de gestão.
+        </p>
+        <div class="chips">
+          <span class="chip">Sistemas de gestão</span>
+          <span class="chip">Dashboards</span>
+          <span class="chip">Relatórios</span>
+          <span class="chip">Automação</span>
+          <span class="chip">Produtividade</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="section-head">
+        <h2>Sistemas desenvolvidos</h2>
+        <p>Projetos com foco em uso real, controle operacional, visual profissional e gestão de dados.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card project-card">
+          <img class="project-img" src="WhatsApp Image 2026-03-19 at 22.38.28.jpeg" alt="Kawnex Oficina">
+          <div class="project-content">
+            <h3>Kawnex Oficina</h3>
+            <p>Sistema para gestão de oficinas, com controle de clientes, produtos, ordens, financeiro, contas, funcionários e configurações.</p>
+            <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Dashboard</span><span class="chip">Gestão</span></div>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <img class="project-img" src="WhatsApp Image 2026-03-13 at 10.53.42(2).jpeg" alt="Kawnex Nexus PDV">
+          <div class="project-content">
+            <h3>Kawnex Nexus PDV</h3>
+            <p>Sistema de ponto de venda com dashboard inteligente, vendas, produtos, formas de pagamento e relatórios para tomada de decisão.</p>
+            <div class="chips"><span class="chip">PDV</span><span class="chip">Vendas</span><span class="chip">Relatórios</span><span class="chip">Tempo real</span></div>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <img class="project-img" src="D_881505-MLB107163999130_022026-O (1).jpg" alt="Kawnex Enterprise Gestão de Obras">
+          <div class="project-content">
+            <h3>Kawnex Enterprise — Obras</h3>
+            <p>Sistema para gestão de obras, fornecedores, equipes, orçamento, cronograma, diário de obra e financeiro.</p>
+            <div class="chips"><span class="chip">Obras</span><span class="chip">Gestão</span><span class="chip">Financeiro</span><span class="chip">Cronograma</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="section-head">
+        <h2>Formação e cursos</h2>
+        <p>Base em administração, programação e desenvolvimento web.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card timeline">
+          <div class="timeline-item">
+            <div class="icon">01</div>
+            <div><h3>Técnico em Administração</h3><p>Curso em andamento no Grau Técnico.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="icon">02</div>
+            <div><h3>Python — Santander</h3><p>Curso de programação com foco em fundamentos e lógica aplicada.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="icon">03</div>
+            <div><h3>Front-end e Back-end</h3><p>Formação em desenvolvimento web pela OnByte Educação.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tecnologias utilizadas</h3>
+          <p>Principais ferramentas e tecnologias aplicadas nos sistemas da Kawnex Systems.</p>
+          <div class="chips">
+            <span class="chip">PHP</span>
+            <span class="chip">PDO</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">Bootstrap</span>
+            <span class="chip">Chart.js</span>
+            <span class="chip">XAMPP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="card contact-card">
+        <div>
+          <h2>Contato profissional</h2>
+          <p>Portfólio oficial de Kawan Melo e Kawnex Systems.</p>
+          <div class="chips">
+            <span class="chip">Email: kawanmelocode@outlook.com</span>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="mailto:kawanmelocode@outlook.com">Enviar email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    © 2026 Kawan Melo — Kawnex Systems. Portfólio oficial.
+  </footer>
+</body>
+</html>
